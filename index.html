@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Shield - Distraction Blocker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container" id="app-container">
+        <!-- Focus Mode Overlay -->
+        <div id="focus-overlay" class="focus-overlay hidden">
+            <div class="focus-content">
+                <div class="shield-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>Focus Mode Aktiv</h1>
+                <div class="timer-display" id="focus-timer">25:00</div>
+                
+                <div class="focus-task">
+                    <i class="fas fa-crosshairs"></i>
+                    <span id="current-task-name">Keine Aufgabe ausgewählt</span>
+                </div>
+                
+                <div class="focus-quote" id="focus-quote">
+                    "Fokus ist der Schlüssel zum Erfolg."
+                </div>
+                
+                <button id="exit-focus-btn" class="btn-danger">
+                    <i class="fas fa-stop"></i> Session Beenden
+                </button>
+            </div>
+        </div>
+
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> Focus Shield</h1>
+            <p>Blockiere Ablenkungen. Fokussiere dich.</p>
+        </header>
+
+        <main>
+            <!-- Quick Start Timer -->
+            <section class="timer-section">
+                <h2>🎯 Schnellstart</h2>
+                <div class="timer-presets">
+                    <button class="preset-btn" data-minutes="15">
+                        <span class="preset-icon">⚡</span>
+                        <span class="preset-time">15 Min</span>
+                        <span class="preset-label">Kurzer Fokus</span>
+                    </button>
+                    <button class="preset-btn active" data-minutes="25">
+                        <span class="preset-icon">🍅</span>
+                        <span class="preset-time">25 Min</span>
+                        <span class="preset-label">Pomodoro</span>
+                    </button>
+                    <button class="preset-btn" data-minutes="45">
+                        <span class="preset-icon">🚀</span>
+                        <span class="preset-time">45 Min></span>
+                        <span class="preset-label">Deep Work</span>
+                    </button>
+                    <button class="preset-btn" data-minutes="60">
+                        <span class="preset-icon">💎</span>
+                        <span class="preset-time">60 Min</span>
+                        <span class="preset-label">Flow State</span>
+                    </button>
+                </div>
+
+                <div class="custom-timer">
+                    <input type="range" id="custom-time" min="5" max="120" value="25" step="5">
+                    <span id="custom-time-display">25 Minuten</span>
+                </div>
+            </section>
+
+            <!-- Task Input -->
+            <section class="task-section">
+                <h2>📝 Was möchtest du erreichen?</h2>
+                <input type="text" id="focus-task-input" 
+                       placeholder="z.B. Den Bericht fertig schreiben..." 
+                       maxlength="100">
+            </section>
+
+            <!-- Blocklist -->
+            <section class="blocklist-section">
+                <div class="section-header">
+                    <h2>🚫 Zu blockierende Seiten</h2>
+                    <button id="toggle-blocklist" class="btn-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                
+                <div id="blocklist-content" class="blocklist-content">
+                    <p class="blocklist-info">Diese Seiten werden während der Focus Session blockiert:</p>
+                    
+                    <div class="blocked-sites" id="blocked-sites">
+                        <!-- Wird dynamisch befüllt -->
+                    </div>
+                    
+                    <div class="add-site-form">
+                        <input type="text" id="new-site-input" placeholder="neue-seite.com">
+                        <button id="add-site-btn" class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Start Button -->
+            <section class="action-section">
+                <button id="start-focus-btn" class="btn-start">
+                    <i class="fas fa-play"></i>
+                    <span>Focus Session starten</span>
+                </button>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-section">
+                <h2>📊 Deine Statistiken</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-sessions">0</span>
+                            <span class="stat-label">Sessions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-hours">0</span>
+                            <span class="stat-label">Stunden</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-streak">0</span>
+                            <span class="stat-label">Tage Streak</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-best">0</span>
+                            <span class="stat-label">Beste Session (min)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session History -->
+            <section class="history-section">
+                <h2>🕐 Letzte Sessions</h2>
+                <div class="history-list" id="history-list">
+                    <!-- Wird dynamisch befüllt -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>🛡️ Bleib fokussiert. Jede Session zählt.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
